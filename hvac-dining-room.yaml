@@ -3,7 +3,7 @@ substitutions:
   system_name: hvac-dining-room
   friendly_name: HVAC - Dining Room
   device_description: Mitsubishi CN105 ESP8266 Heat Pump
-  remote_temp_sensor: sensor.grey_rock_inside_temperature
+  remote_temp_sensor: sensor.dining_room_dining_room_thermostat_temperature
   api_key: !secret hvac_dining_room_api_key
 
 packages:
