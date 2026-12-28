@@ -111,17 +111,17 @@ button:
     on_press:
       - component.update: epaper_display
       - delay: 100ms
-      - lambda: 'id(epaper_display).update();'
+      - lambda: "id(epaper_display).update();"
 
 interval:
   - interval: 300s
     then:
-      - lambda: 'id(epaper_display).update();'
+      - lambda: "id(epaper_display).update();"
   - interval: 1800s
     then:
       - component.update: epaper_display
       - delay: 100ms
-      - lambda: 'id(epaper_display).update();'
+      - lambda: "id(epaper_display).update();"
 
 display:
   - platform: waveshare_epaper
