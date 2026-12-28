@@ -15,21 +15,21 @@ logger:
   hardware_uart: UART1
   level: INFO
   logs:
-    EVT_SETS : INFO
-    WIFI : INFO
-    MQTT : INFO
-    WRITE_SETTINGS : INFO
-    SETTINGS : INFO
-    STATUS : INFO
+    EVT_SETS: INFO
+    WIFI: INFO
+    MQTT: INFO
+    WRITE_SETTINGS: INFO
+    SETTINGS: INFO
+    STATUS: INFO
     CN105Climate: WARN
     CN105: INFO
     climate: WARN
     sensor: WARN
-    chkSum : INFO
-    WRITE : WARN
-    READ : WARN
+    chkSum: INFO
+    WRITE: WARN
+    READ: WARN
     Header: INFO
-    Decoder : INFO
+    Decoder: INFO
     CONTROL_WANTED_SETTINGS: INFO
 
 web_server:
@@ -75,8 +75,8 @@ sensor:
         - logger.log:
             level: INFO
             format: "Remote temperature received from HA: %.1f C"
-            args: [ 'x' ]
-        - lambda: 'id(hp).set_remote_temperature(x);'
+            args: [ "x" ]
+        - lambda: "id(hp).set_remote_temperature(x);"
 
 climate:
   - platform: cn105
