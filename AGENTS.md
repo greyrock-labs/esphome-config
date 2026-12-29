@@ -12,8 +12,11 @@ installs a new build from there.
   merge past a failing or pending check; only the owner overrides one, per pull request.
 - `yamllint --config-file .yamllint.yaml .` is what CI runs. `just validate <file>` checks a device
   with ESPHome, which needs the `secrets.yaml` that is not in the repository.
-- Kritika reviews every pull request. Answer a finding that doesn't apply on its thread, then ask
-  for a new review with the comment `@greyrock-kritika review`.
+- Kritika reviews every pull request. Answer all findings in one ordinary
+  comment that does not mention the bot, because every reply in a thread starts another model run.
+  Then resolve only the threads that are fixed or do not apply: resolving one dismisses its finding.
+  Ask for a new review with the comment `@greyrock-kritika review` only on a Renovate pull request
+  that the check blocks; on others it passes anyway.
 - Renovate's pull requests merge by themselves once Kritika scores them 5 and CI passes. Don't
   merge, relabel or push to an open one unless the owner says so for that one.
 - Don't install a build on a device unless the owner asked for it.
