@@ -12,11 +12,24 @@ installs a new build from there.
   merge past a failing or pending check; only the owner overrides one, per pull request.
 - `yamllint --config-file .yamllint.yaml .` is what CI runs. `just validate <file>` checks a device
   with ESPHome, which needs the `secrets.yaml` that is not in the repository.
-- Kritika reviews every pull request. Answer all findings in one ordinary
-  comment that does not mention the bot, because every reply in a thread starts another model run.
-  Then resolve only the threads that are fixed or do not apply: resolving one dismisses its finding.
-  Ask for a new review with the comment `@greyrock-kritika review` only on a Renovate pull request
-  that the check blocks; on others it passes anyway.
+- Kritika reviews every pull request. Ask for a new review with the comment
+  `@greyrock-kritika review` only on a Renovate pull request that the check blocks; on others it
+  passes anyway.
+- One pull request per goal; follow-ups the owner asks for go into it while it is open. Split only
+  when one part has to be live first, or a risky change should be easy to undo. Finish, test and
+  review the whole diff on a branch before opening it: every push that Kritika reviews counts
+  against a limited plan. Amend your own unmerged branch and push it with `--force-with-lease`.
+- A finding is real if leaving it would make behavior, security or a doc wrong. Check the whole diff
+  for the same problem, fix all real ones in one push, and let the review run again before merging.
+  Anything else is minor: include it if a push is happening anyway, otherwise ask the owner before
+  merging whether to make it now or decline it; never leave it for a later pull request. Decline a
+  wrong one with the reason.
+- If a problem comes back, or a fix causes a new one, stop pushing and work out why. Bring it to the
+  owner if the cause is unclear or the approach would change. Also ask before pushing for a new,
+  real problem that has nothing to do with the fix.
+- Answer findings in one ordinary comment that does not mention the bot, never in a thread: every
+  reply there starts a model run. Then resolve only the threads that are fixed or do not apply;
+  resolving one dismisses its finding.
 - Renovate's pull requests merge by themselves once Kritika scores them 5 and CI passes. Don't
   merge, relabel or push to an open one unless the owner says so for that one.
 - Don't install a build on a device unless the owner asked for it.
